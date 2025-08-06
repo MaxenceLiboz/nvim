@@ -32,3 +32,14 @@ map("n", "<leader>l", "<Cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
 map("n", "<leader>h", "<Cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
 map("n", "<leader>c", "<Cmd>bdelete<CR>", { desc = "Close current buffer" })
 
+-- Git Integrations
+map("n", "<leader>gg", "<cmd>Neogit<CR>", { desc = "Open Neogit" })
+map("n", "<leader>gB", "<cmd>G blame<CR>", { desc = "Git blame full file" })
+
+-- Gitsigns - for line-level git actions
+map("n", "<leader>gb", "<cmd>Gitsigns blame_line<CR>", { desc = "View git blame for line" })
+map("n", "<leader>gp", "<cmd>Gitsigns preview_hunk<CR>", { desc = "Preview git hunk" })
+map("n", "<leader>gd", "<cmd>Gitsigns diffthis<CR>", { desc = "Diff this commit" })
+map("n", "<leader>gs", "<cmd>Gitsigns stage_hunk<CR>", { desc = "Stage git hunk" })
+map("n", "<leader>gu", "<cmd>Gitsigns undo_stage_hunk<CR>", { desc = "Undo stage hunk" })
+map("n", "<leader>gr", "<cmd>Gitsigns reset_hunk<CR>", { desc = "Reset git hunk" })

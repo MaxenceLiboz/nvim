@@ -13,5 +13,9 @@ vim.opt.rtp:prepend(lazypath)
 
 vim.g.mapleader = " "
 
+require("options")
+require("autocmds")
+require("keymaps")
+
 -- Look for the /lua/plugins folder to load plugins
 require("lazy").setup("plugins")

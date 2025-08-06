@@ -29,3 +29,14 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.bo.shiftwidth = 2
   end,
 })
+
+-- Create a group for our auto-save commands
+local auto_save_group = vim.api.nvim_create_augroup("AutoSave", { clear = true })
+
+-- Auto-save on leaving a buffer or losing focus of Neovim
+vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
+  group = auto_save_group,
+  pattern = "*", -- Apply to all files
+  command = "silent! wall", -- Silently write all buffers
+  desc = "Auto-save on buffer leave or focus lost",
+})

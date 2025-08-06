@@ -6,11 +6,18 @@ local map = vim.keymap.set
 map("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
 map("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })
 
--- Window Navigation
-map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
-map("n", "<C-j>", "<C-w>j", { desc = "Go to down window" })
-map("n", "<C-k>", "<C-w>k", { desc = "Go to up window" })
-map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
+-- Window Navigation --
+-- We are grouping these under <leader>w to make them discoverable by which-key
+local window_maps = {
+  h = { "<C-w>h", "Go to left window" },
+  j = { "<C-w>j", "Go to down window" },
+  k = { "<C-w>k", "Go to up window" },
+  l = { "<C-w>l", "Go to right window" },
+}
+
+for key, cmd in pairs(window_maps) do
+  map("n", "<leader>w" .. key, cmd[1], { desc = cmd[2] })
+end
 
 -- File Explorer (NvimTree)
 map('n', '<leader>e', ':NvimTreeToggle<CR>', { desc = 'Toggle file explorer' })
@@ -24,3 +31,4 @@ map('n', '<leader>fg', '<cmd>Telescope live_grep<cr>', { desc = 'Grep for text i
 map("n", "<leader>l", "<Cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
 map("n", "<leader>h", "<Cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
 map("n", "<leader>c", "<Cmd>bdelete<CR>", { desc = "Close current buffer" })
+

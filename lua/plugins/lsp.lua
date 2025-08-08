@@ -33,6 +33,7 @@ return {
       "jdtls", -- Java
       "intelephense", -- PHP
       "lua_ls", -- For our own config
+      "html",
     }
 
     -- Make sure Mason install servers automatically

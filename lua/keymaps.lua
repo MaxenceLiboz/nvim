@@ -5,6 +5,10 @@ local map = vim.keymap.set
 -- General Keymaps
 map("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
 map("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })
+map("n", "<leader>yy", "\"+yy", { desc = "Copy to clipboard" })
+map("v", "<leader>yy", "\"+y", { desc = "Copy to clipboard" })
+map("n", "<leader>p", "\"+p", { desc = "Past to clipboard" })
+
 
 -- Window Navigation --
 -- We are grouping these under <leader>w to make them discoverable by which-key
@@ -43,3 +47,11 @@ map("n", "<leader>gd", "<cmd>Gitsigns diffthis<CR>", { desc = "Diff this commit"
 map("n", "<leader>gs", "<cmd>Gitsigns stage_hunk<CR>", { desc = "Stage git hunk" })
 map("n", "<leader>gu", "<cmd>Gitsigns undo_stage_hunk<CR>", { desc = "Undo stage hunk" })
 map("n", "<leader>gr", "<cmd>Gitsigns reset_hunk<CR>", { desc = "Reset git hunk" })
+
+-- Markdown Live Preview
+map("n", "<leader>ls", function()
+  local file = vim.fn.expand("%") -- Get the current file name
+  vim.cmd("LivePreview start " .. file)
+end, { desc = "Start live preview for Markdown" })
+map("n", "<leader>lp", "<cmd>LivePreview pick<CR>", { desc = "Start live preview for Markdown" })
+map("n", "<leader>lc", "<cmd>LivePreview close<CR>", { desc = "Stop live preview" })

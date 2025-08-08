@@ -1,6 +1,4 @@
 # Nvim config
-
-
 The nvim configuration should look like this  
 ```
 ~/.config/nvim
